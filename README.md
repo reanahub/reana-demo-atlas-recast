@@ -166,7 +166,6 @@ analysis structure with its inputs, code, runtime environment, computational
 workflow steps and expected outputs:
 
 ```yaml
-version: 0.3.0
 inputs:
   parameters:
     did: 404958
