@@ -15,19 +15,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Validate workflow spec
+        uses: reanahub/reana-github-actions/local-validate@v1
         with:
-          python-version: 3.12
-
-      - name: Install Python dependencies
-        run: |
-          pip install --upgrade pip
-          pip install reana-client --pre
-
-      - name: Validate workflow specification file
-        run: |
-          reana-client validate
+          reana_specs: reana*.yaml
 
   format-prettier:
     runs-on: ubuntu-24.04
