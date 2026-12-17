@@ -20,6 +20,14 @@ jobs:
         with:
           reana_specs: reana*.yaml
 
+      - name: Validate Snakemake workflow specification file
+        run: |
+          reana-client validate -f reana-snakemake.yaml
+
+      - name: Validate Snakemake HTCondor workflow specification file
+        run: |
+          reana-client validate -f reana-snakemake-htcondorcern.yaml
+
   format-prettier:
     runs-on: ubuntu-24.04
     steps:
